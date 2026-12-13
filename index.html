@@ -98,20 +98,17 @@
       gap: 12px;
     }
 
-    .nav-social {
-      color: var(--text-main);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 9px 14px;
+    .nav-social-badge {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 8px 13px;
       border-radius: 8px;
       border: 1px solid var(--border-subtle);
       background: rgba(255, 255, 255, 0.04);
-      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    .nav-social:hover {
-      border-color: var(--accent-orange);
+    .nav-social-badge strong {
       color: #ff9c6e;
     }
 
@@ -245,32 +242,27 @@
       margin: 0 auto 24px;
     }
 
-    .tiktok-banner {
+    .tiktok-callout {
       display: flex;
       justify-content: center;
       margin-bottom: 34px;
     }
 
-    .tiktok-pill-btn {
+    .tiktok-pill {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       background: rgba(232, 93, 26, 0.14);
-      border: 1px solid rgba(232, 93, 26, 0.55);
-      color: #ffb088;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
+      border: 1px solid rgba(232, 93, 26, 0.45);
+      color: #f3f6f4;
+      font-size: 0.94rem;
       padding: 11px 22px;
       border-radius: 999px;
-      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+      text-align: center;
     }
 
-    .tiktok-pill-btn:hover {
-      background: rgba(232, 93, 26, 0.25);
-      border-color: var(--accent-orange);
-      color: #fff;
-      transform: translateY(-1px);
+    .tiktok-pill strong {
+      color: #ff9c6e;
     }
 
     .gallery-grid {
@@ -473,14 +465,9 @@
       color: var(--text-main);
     }
 
-    footer a {
+    footer span.handle {
       color: #ff9c6e;
-      text-decoration: none;
       font-weight: 700;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
     }
   </style>
 </head>
@@ -496,10 +483,10 @@
         </div>
       </a>
       <div class="nav-actions">
-        <a href="https://tiktok.com" target="_blank" rel="noopener" class="nav-social">
-          See It on TikTok
-        </a>
-        <a href="https://polar.sh" class="nav-cta">
+        <span class="nav-social-badge">
+          TikTok: <strong>@duckfixit2025</strong>
+        </span>
+        <a href="https://buy.polar.sh/polar_cl_3XjHhWHztYjbCFgK0cuOxq82wYkxp48HIFF5f0kspNw" class="nav-cta">
           Try Free for 3 Days
         </a>
       </div>
@@ -519,10 +506,10 @@
       </p>
 
       <div class="cta-group">
-        <a href="https://polar.sh" class="btn-primary">
+        <a href="https://buy.polar.sh/polar_cl_3XjHhWHztYjbCFgK0cuOxq82wYkxp48HIFF5f0kspNw" class="btn-primary">
           Start Free 3-Day Trial ($0)
         </a>
-        <a href="https://polar.sh" class="btn-secondary">
+        <a href="https://buy.polar.sh/polar_cl_FYt5EW3IHu1i4hMfIXNJtKNZqMUohSQJJEaEt419iMz" class="btn-secondary">
           Buy Lifetime License — $12
         </a>
       </div>
@@ -536,10 +523,10 @@
       <h2 class="section-title">See ScrapCraft in Action</h2>
       <p class="section-sub">Real screens from the Android app—from scanning your workshop stash to generating custom builds.</p>
 
-      <div class="tiktok-banner">
-        <a href="https://tiktok.com" target="_blank" rel="noopener" class="tiktok-pill-btn">
-          &#9654; Watch ScrapCraft Live Demos &amp; Builds on TikTok (@duckfixit2025)
-        </a>
+      <div class="tiktok-callout">
+        <div class="tiktok-pill">
+          <span>Want to see live video demos? Search <strong>@duckfixit2025</strong> on TikTok to watch ScrapCraft in action!</span>
+        </div>
       </div>
 
       <div class="gallery-grid">
@@ -671,10 +658,10 @@
         <h2>Ready to Clean Out That Junk Drawer?</h2>
         <p>Viewing on your computer? Scan the DuckFixIt QR code with your Android camera to jump straight to the Free 3-Day Trial—or click below.</p>
         <div class="cta-group">
-          <a href="https://polar.sh" class="btn-primary">
+          <a href="https://buy.polar.sh/polar_cl_3XjHhWHztYjbCFgK0cuOxq82wYkxp48HIFF5f0kspNw" class="btn-primary">
             Get Free 3-Day Trial
           </a>
-          <a href="https://polar.sh" class="btn-secondary">
+          <a href="https://buy.polar.sh/polar_cl_FYt5EW3IHu1i4hMfIXNJtKNZqMUohSQJJEaEt419iMz" class="btn-secondary">
             Unlock Lifetime Access ($12)
           </a>
         </div>
@@ -689,7 +676,7 @@
 
   <footer>
     <div class="container">
-      Built by <strong>DuckFixIt</strong> &bull; <a href="https://tiktok.com" target="_blank" rel="noopener">See ScrapCraft in action on TikTok (@duckfixit2025)</a> &bull; Secure checkout &amp; license delivery powered by Polar.sh
+      Built by <strong>DuckFixIt</strong> &bull; Search <span class="handle">@duckfixit2025</span> on TikTok to see ScrapCraft in action &bull; Secure checkout &amp; license delivery powered by Polar.sh
     </div>
   </footer>
 
