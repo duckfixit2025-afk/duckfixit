@@ -59,6 +59,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -89,6 +90,29 @@
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 1px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-social {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-social:hover {
+      border-color: var(--accent-orange);
+      color: #ff9c6e;
     }
 
     .nav-cta {
@@ -217,8 +241,36 @@
     .section-sub {
       text-align: center;
       color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto 36px;
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .tiktok-banner {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 34px;
+    }
+
+    .tiktok-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(232, 93, 26, 0.14);
+      border: 1px solid rgba(232, 93, 26, 0.55);
+      color: #ffb088;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 11px 22px;
+      border-radius: 999px;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tiktok-pill-btn:hover {
+      background: rgba(232, 93, 26, 0.25);
+      border-color: var(--accent-orange);
+      color: #fff;
+      transform: translateY(-1px);
     }
 
     .gallery-grid {
@@ -420,6 +472,16 @@
     footer strong {
       color: var(--text-main);
     }
+
+    footer a {
+      color: #ff9c6e;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -433,9 +495,14 @@
           <span>By DuckFixIt</span>
         </div>
       </a>
-      <a href="https://polar.sh" class="nav-cta">
-        Try Free for 3 Days
-      </a>
+      <div class="nav-actions">
+        <a href="https://tiktok.com" target="_blank" rel="noopener" class="nav-social">
+          See It on TikTok
+        </a>
+        <a href="https://polar.sh" class="nav-cta">
+          Try Free for 3 Days
+        </a>
+      </div>
     </div>
   </header>
 
@@ -468,6 +535,12 @@
     <section class="section">
       <h2 class="section-title">See ScrapCraft in Action</h2>
       <p class="section-sub">Real screens from the Android app—from scanning your workshop stash to generating custom builds.</p>
+
+      <div class="tiktok-banner">
+        <a href="https://tiktok.com" target="_blank" rel="noopener" class="tiktok-pill-btn">
+          &#9654; Watch ScrapCraft Live Demos &amp; Builds on TikTok (@duckfixit2025)
+        </a>
+      </div>
 
       <div class="gallery-grid">
         <div class="phone-card">
@@ -616,7 +689,7 @@
 
   <footer>
     <div class="container">
-      Built by <strong>DuckFixIt</strong> &bull; Secure checkout &amp; license delivery powered by Polar.sh
+      Built by <strong>DuckFixIt</strong> &bull; <a href="https://tiktok.com" target="_blank" rel="noopener">See ScrapCraft in action on TikTok (@duckfixit2025)</a> &bull; Secure checkout &amp; license delivery powered by Polar.sh
     </div>
   </footer>
 
