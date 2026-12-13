@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ScrapCraft by DuckFixIt | AI Junk Drawer & DIY Project Generator</title>
   <meta name="description" content="Snap a photo of random screws, wires, or scrap wood. ScrapCraft's AI counts, logs, and generates step-by-step DIY build instructions from your exact materials." />
+  <link rel="icon" type="image/png" href="scrapcraft-logo.png" />
   <style>
     :root {
       --bg-deep: #0b1712;
@@ -12,7 +13,6 @@
       --bg-card: #182f25;
       --accent-orange: #e85d1a;
       --accent-orange-hover: #ff6e26;
-      --accent-amber: #f59e0b;
       --text-main: #f3f6f4;
       --text-muted: #a7bcb2;
       --border-subtle: rgba(255, 255, 255, 0.1);
@@ -39,20 +39,20 @@
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     /* Top Nav */
     header {
-      padding: 22px 0;
+      padding: 18px 0;
       border-bottom: 1px solid var(--border-subtle);
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 23, 18, 0.88);
+      background: rgba(11, 23, 18, 0.9);
     }
 
     .nav-flex {
@@ -70,21 +70,18 @@
       color: var(--text-main);
     }
 
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-orange), #b83d08);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1.2rem;
-      box-shadow: 0 4px 16px rgba(232, 93, 26, 0.4);
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(232, 93, 26, 0.5);
+      box-shadow: 0 4px 16px rgba(232, 93, 26, 0.35);
     }
 
     .brand-text strong {
       display: block;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       letter-spacing: 0.4px;
     }
 
@@ -113,8 +110,18 @@
 
     /* Hero */
     .hero {
-      padding: 72px 0 56px;
+      padding: 64px 0 48px;
       text-align: center;
+    }
+
+    .hero-emblem {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 2px solid rgba(232, 93, 26, 0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(232, 93, 26, 0.25);
+      margin-bottom: 20px;
     }
 
     .pill {
@@ -128,11 +135,11 @@
       font-weight: 700;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
       font-weight: 900;
       line-height: 1.12;
       letter-spacing: -0.02em;
@@ -145,8 +152,8 @@
 
     .hero p {
       max-width: 680px;
-      margin: 0 auto 34px;
-      font-size: 1.14rem;
+      margin: 0 auto 32px;
+      font-size: 1.12rem;
       color: var(--text-muted);
     }
 
@@ -155,7 +162,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .btn-primary {
@@ -198,7 +205,7 @@
       color: var(--text-muted);
     }
 
-    /* Features */
+    /* Sections */
     .section {
       padding: 48px 0;
     }
@@ -213,10 +220,58 @@
     .section-sub {
       text-align: center;
       color: var(--text-muted);
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto 36px;
     }
 
+    /* Screenshots Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 20px;
+    }
+
+    .phone-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .phone-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232, 93, 26, 0.55);
+    }
+
+    .phone-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #08110d;
+      background: #08110d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      margin-bottom: 14px;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .phone-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .phone-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Features */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -303,25 +358,62 @@
       color: var(--text-muted);
     }
 
-    /* Bottom CTA */
+    /* Bottom CTA + QR */
     .bottom-banner {
-      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
       background: linear-gradient(135deg, #1b362a, #102019);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
-      padding: 48px 24px;
+      padding: 40px 32px;
       margin: 40px 0 60px;
     }
 
-    .bottom-banner h2 {
+    .bottom-copy {
+      flex: 1 1 420px;
+    }
+
+    .bottom-copy h2 {
       font-size: 1.9rem;
       margin-bottom: 12px;
     }
 
-    .bottom-banner p {
+    .bottom-copy p {
       color: var(--text-muted);
-      max-width: 560px;
-      margin: 0 auto 28px;
+      margin-bottom: 24px;
+    }
+
+    .bottom-copy .cta-group {
+      justify-content: flex-start;
+    }
+
+    .qr-box {
+      flex: 0 0 auto;
+      margin: 0 auto;
+      background: #fff;
+      padding: 14px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      max-width: 210px;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .qr-caption {
+      color: #0b1712;
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-top: 8px;
+      letter-spacing: 0.2px;
     }
 
     footer {
@@ -342,13 +434,13 @@
   <header>
     <div class="container nav-flex">
       <a href="#" class="brand">
-        <div class="brand-badge">SC</div>
+        <img src="scrapcraft-logo.png" alt="ScrapCraft Logo" class="brand-logo" />
         <div class="brand-text">
           <strong>ScrapCraft</strong>
           <span>By DuckFixIt</span>
         </div>
       </a>
-      <a href="https://buy.polar.sh/polar_cl_3XjHhWHztYjbCFgK0cuOxq82wYkxp48HIFF5f0kspNw" class="nav-cta">
+      <a href="https://polar.sh" class="nav-cta">
         Try Free for 3 Days
       </a>
     </div>
@@ -357,22 +449,89 @@
   <main class="container">
     <!-- Hero Section -->
     <section class="hero">
-      <div class="pill">AI Workshop &amp; Upcycling Assistant for Android</div>
+      <img src="scrapcraft-logo.png" alt="ScrapCraft Bolt and Wrench Emblem" class="hero-emblem" />
+      <div>
+        <span class="pill">AI Workshop &amp; Upcycling Assistant for Android</span>
+      </div>
       <h1>Turn Your Junk Drawer Into <span>Ready-to-Build</span> Projects</h1>
       <p>
         Got a pile of random screws, wires, or scrap wood? Snap a single photo and ScrapCraft's AI counts, logs, safety-checks, and organizes your parts—then generates step-by-step DIY build instructions tailored to what you already have on hand.
       </p>
 
       <div class="cta-group">
-        <a href="https://buy.polar.sh/polar_cl_3XjHhWHztYjbCFgK0cuOxq82wYkxp48HIFF5f0kspNw" class="btn-primary">
+        <a href="https://polar.sh" class="btn-primary">
           Start Free 3-Day Trial ($0)
         </a>
-        <a href="https://buy.polar.sh/polar_cl_FYt5EW3IHu1i4hMfIXNJtKNZqMUohSQJJEaEt419iMz" class="btn-secondary">
+        <a href="https://polar.sh" class="btn-secondary">
           Buy Lifetime License — $12
         </a>
       </div>
       <div class="sub-note">
         Android APK download &bull; No monthly subscription &bull; One-time lifetime unlock
+      </div>
+    </section>
+
+    <!-- Live App Screenshots Gallery -->
+    <section class="section">
+      <h2 class="section-title">See ScrapCraft in Action</h2>
+      <p class="section-sub">Real screens from the Android app—from scanning your workshop stash to generating custom builds.</p>
+
+      <div class="gallery-grid">
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="screen-dashboard.png" alt="ScrapCraft Workshop Dashboard" />
+          </div>
+          <h3>Workshop Dashboard</h3>
+          <p>Snap a photo to scan parts, track total pieces, and search by size or project intent.</p>
+        </div>
+
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="screen-inventory.png" alt="ScrapCraft AI Parts Inventory Grid" />
+          </div>
+          <h3>Smart Parts Inventory</h3>
+          <p>Auto-counts fasteners, bulbs, and hardware with dimensions and condition tags.</p>
+        </div>
+
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="screen-edit.png" alt="ScrapCraft Part Details and Safety Check" />
+          </div>
+          <h3>Specs &amp; Safety Check</h3>
+          <p>Inspects every part and flags items that need testing before you build.</p>
+        </div>
+
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="screen-build.png" alt="ScrapCraft Build Studio Project Generator" />
+          </div>
+          <h3>Build Studio</h3>
+          <p>Matches your exact inventory to practical builds like a benchtop fume extractor.</p>
+        </div>
+
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="screen-furniture.png" alt="ScrapCraft DIY Furniture Studio" />
+          </div>
+          <h3>DIY Furniture Studio</h3>
+          <p>Generates custom wood and metal furniture blueprints by room and style.</p>
+        </div>
+
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="screen-music.png" alt="ScrapCraft Scrap Music Studio" />
+          </div>
+          <h3>Scrap Music Studio</h3>
+          <p>Turn scrap wood, wire, and electronics into playable guitars, chimes, and synths.</p>
+        </div>
+
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="screen-repair.png" alt="ScrapCraft Repair Matcher" />
+          </div>
+          <h3>Repair Matcher</h3>
+          <p>Snap a photo of broken gear to match replacement hardware already in your stash.</p>
+        </div>
       </div>
     </section>
 
@@ -417,7 +576,7 @@
         <div class="step">
           <span class="step-num">Step 1</span>
           <h4>Claim Trial or License</h4>
-          <p>Click either button on this page to complete checkout on Polar.sh ($0 for the 3-day trial or $12 one-time).</p>
+          <p>Click either button on this page (or scan the QR code below) to complete checkout on Polar.sh.</p>
         </div>
 
         <div class="step">
@@ -440,17 +599,24 @@
       </div>
     </section>
 
-    <!-- Bottom Call to Action -->
+    <!-- Bottom Call to Action + QR Code -->
     <section class="bottom-banner">
-      <h2>Ready to Clean Out That Junk Drawer?</h2>
-      <p>Test every AI generator free for 3 days, or grab permanent lifetime access for a single $12 payment.</p>
-      <div class="cta-group">
-        <a href="https://buy.polar.sh/polar_cl_3XjHhWHztYjbCFgK0cuOxq82wYkxp48HIFF5f0kspNw" class="btn-primary">
-          Get Free 3-Day Trial
-        </a>
-        <a href="https://buy.polar.sh/polar_cl_FYt5EW3IHu1i4hMfIXNJtKNZqMUohSQJJEaEt419iMz" class="btn-secondary">
-          Unlock Lifetime Access ($12)
-        </a>
+      <div class="bottom-copy">
+        <h2>Ready to Clean Out That Junk Drawer?</h2>
+        <p>Viewing on your computer? Scan the DuckFixIt QR code with your Android camera to jump straight to the Free 3-Day Trial—or click below.</p>
+        <div class="cta-group">
+          <a href="https://polar.sh" class="btn-primary">
+            Get Free 3-Day Trial
+          </a>
+          <a href="https://polar.sh" class="btn-secondary">
+            Unlock Lifetime Access ($12)
+          </a>
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <img src="duckfixit-qr.png" alt="Scan DuckFixIt QR Code for ScrapCraft 3-Day Free Trial" />
+        <div class="qr-caption">Scan for 3-Day Free Trial</div>
       </div>
     </section>
   </main>
