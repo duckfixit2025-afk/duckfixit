@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://duckfixit2025-afk.github.io/duckfixit/sitemap.xml
